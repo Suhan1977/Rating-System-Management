@@ -1,129 +1,139 @@
 ```markdown
-# Full-Stack Application
+# Complete Project Setup Instructions
 
-A modern, full-stack web application featuring a React-based frontend and an Express.js backend, powered by a MySQL database.
+This guide provides the exact terminal commands required to install every dependency for the React (Vite) frontend and Express/MySQL backend.
 
-## 🚀 Quick Start Guide
+## Step 1: Set Up the Backend (`server`)
 
-Follow these steps to get the application up and running locally.
+Open your terminal and create the backend environment from scratch.
 
-### Prerequisites
-* [Node.js](https://nodejs.org/) (v18+ recommended)
-* [MySQL Server](https://dev.mysql.com/) installed and running.
-
----
-
-### 1. Database Setup
-1. Open your MySQL client (Terminal, Workbench, or DBeaver).
-2. Create your database:
-   ```sql
-   CREATE DATABASE app_db;
-   USE app_db;
-
-```
-
-3. Run the schema file:
+### 1. Initialize the Server Directory
 ```bash
-source server/scheme.sql
-
-```
-
-
-
----
-
-### 2. Backend Setup
-
-1. Navigate to the `server` directory:
-```bash
+mkdir server
 cd server
+npm init -y
 
 ```
 
+### 2. Install Backend Dependencies
 
-2. Install dependencies:
+Run this exact command to install all required production packages:
+
 ```bash
-npm install
+npm install express mysql2 dotenv cors bcryptjs jsonwebtoken
 
 ```
 
+### 3. Create the Backend `.env` File
 
-3. Create a `.env` file in the `server` folder with the following content:
+Create a `.env` file to store your database credentials:
+
+```bash
+touch .env
+
+```
+
+Open that `.env` file and paste this exactly (update with your actual MySQL password and database name):
+
 ```env
 PORT=5000
 DB_HOST=localhost
 DB_USER=root
-DB_PASSWORD=your_password
-DB_NAME=app_db
-JWT_SECRET=your_jwt_secret
+DB_PASSWORD=your_mysql_password
+DB_NAME=your_database_name
+JWT_SECRET=super_secret_key
 
 ```
 
+### 4. Setup the MySQL Database
 
-4. Start the server:
+Log into your MySQL terminal:
+
 ```bash
+mysql -u root -p
+
+```
+
+Run the schema file (`server/scheme.sql`):
+
+```sql
+SOURCE scheme.sql;
+EXIT;
+
+```
+
+---
+
+## Step 2: Set Up the Frontend (`client`)
+
+Open a **new** terminal window, go back to your main project folder, and set up the React client.
+
+### 1. Initialize the Client Directory
+
+```bash
+mkdir client
+cd client
+npm init -y
+
+```
+
+### 2. Install React and Production Dependencies
+
+Run this exact command to install React, React DOM, React Router, and Axios:
+
+```bash
+npm install react react-dom react-router-dom axios
+
+```
+
+### 3. Install Development Dependencies (Vite & Linting)
+
+Run this command to install the build tools and TypeScript definitions as dev dependencies:
+
+```bash
+npm install -D vite @vitejs/plugin-react oxlint @types/react @types/react-dom
+
+```
+
+### 4. Configure Vite Scripts
+
+Ensure your `package.json` inside the `client` folder has these exact scripts:
+
+```json
+"scripts": {
+  "dev": "vite",
+  "build": "vite build",
+  "lint": "oxlint",
+  "preview": "vite preview"
+}
+
+```
+
+---
+
+## Step 3: Run the Application!
+
+Now that everything is manually installed and configured, here is how you turn it on.
+
+**Terminal 1: Start the Backend**
+
+```bash
+cd server
 node server.js
 
 ```
 
+*(Your server will start on port 5000)*
 
+**Terminal 2: Start the Frontend**
 
----
-
-### 3. Frontend Setup
-
-1. Open a new terminal and navigate to the `client` directory:
 ```bash
 cd client
-
-```
-
-
-2. Install dependencies:
-```bash
-npm install
-
-```
-
-
-3. Start the development environment:
-```bash
 npm run dev
 
 ```
 
-
-
----
-
-## 🛠 Project Technologies
-
-### Backend (`/server`)
-
-* **Framework:** Express.js 5.x
-* **Database:** MySQL2
-* **Authentication:** JSON Web Tokens (JWT) & BcryptJS
-* **Environment:** Dotenv for config management
-* **Middleware:** CORS
-
-### Frontend (`/client`)
-
-* **Library:** React 19.x
-* **Build Tool:** Vite 8.x
-* **Routing:** React Router DOM 7.x
-* **HTTP Client:** Axios 1.x
-* **Linting:** OXLint
-
----
-
-## 📜 Available Scripts
-
-| Location | Command | Description |
-| --- | --- | --- |
-| `/client` | `npm run dev` | Start development server |
-| `/client` | `npm run build` | Build for production |
-| `/client` | `npm run lint` | Run OXLint code check |
-| `/server` | `node server.js` | Start the backend API |
+*(Vite will start your React app on `http://localhost:5173`)*
 
 ```
 
