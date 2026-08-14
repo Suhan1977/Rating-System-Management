@@ -9,7 +9,6 @@ Open your terminal and create the backend environment from scratch.
 
 ### 1. Initialize the Server Directory
 ```bash
-mkdir server
 cd server
 npm init -y
 
@@ -71,7 +70,6 @@ Open a **new** terminal window, go back to your main project folder, and set up 
 ### 1. Initialize the Client Directory
 
 ```bash
-mkdir client
 cd client
 npm init -y
 
@@ -135,6 +133,6 @@ npm run dev
 
 *(Vite will start your React app on `http://localhost:5173`)*
 
-```
+
 
 ```
