@@ -1,0 +1,95 @@
+.owner-dashboard-root {
+  min-height: 100vh;
+  background-color: #f8fafc;
+  padding: 2.5rem 2rem;
+  font-family: "Inter", sans-serif;
+}
+.owner-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.owner-page-header {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+.owner-page-header h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.25rem 0;
+}
+.owner-page-header p {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin: 0;
+}
+.owner-primary-btn {
+  background-color: #4f46e5;
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+}
+.owner-primary-btn:hover {
+  background-color: #4338ca;
+}
+.owner-stores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+.owner-store-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.store-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+.store-card-header h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+.rating-badge {
+  background: #fef3c7;
+  color: #d97706;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+.store-address,
+.store-email {
+  color: #475569;
+  font-size: 0.9rem;
+  margin: 0.3rem 0;
+}
+.store-card-footer {
+  margin-top: 1.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #f1f5f9;
+}
+.sync-status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #059669;
+  background: #ecfdf5;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
