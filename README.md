@@ -133,6 +133,3 @@ npm run dev
 
 *(Vite will start your React app on `http://localhost:5173`)*
 
-
-
-```
